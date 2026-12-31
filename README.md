@@ -1,33 +1,42 @@
+<div align="center">
+
 # SemeTrack
 
-Aplikasi web *full-stack* manajemen jadwal semester dan matriks absensi terpadu berbasis **Laravel, Inertia.js, React, Tailwind CSS, dan MySQL**. Dirancang agar mahasiswa atau siswa dapat memantau seluruh jadwal kuliah beserta status batas aman kehadiran (75%) dalam satu layar tanpa perpindahan halaman.
+**Full-stack academic schedule & unified attendance matrix tracker built for real-time semester monitoring.**
 
-## Fitur Utama
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_App-10B981?style=for-the-badge&logo=railway&logoColor=white)](https://semetrack-production.up.railway.app)
+[![GitHub Repo](https://img.shields.io/badge/Source_Code-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/NadifRizqon/semetrack)
 
-- **Matriks Absensi Terpadu:** Satu tabel untuk seluruh mata kuliah dengan kolom kiri *sticky*, dukungan durasi minggu dinamis per mata kuliah (1–24 minggu), dan penanda otomatis **Rawan (<75%)**.
-- **Optimistic UI & Atomic Rollback:** Perubahan status sel (`Kosong → Hadir → Absen`) langsung diperbarui secara instan di antarmuka dan disinkronkan via Axios, dengan *rollback* spesifik per sel jika permintaan ke server gagal.
-- **Manajemen Jadwal Semester:** Pencatatan hari, jam ke-sekian (`Jam 1–3`), rentang waktu, ruangan, pengajar, serta filter hari & pencarian yang tersinkronisasi dengan URL query (`?hari=...&q=...`).
-- **Multi-User & Isolasi Data:** Autentikasi sesi Laravel (Login, Register, Pengaturan Profil, Ubah Kata Sandi, Hapus Akun) dengan validasi kepemilikan (*ownership guard*) di sisi server.
-- **Integritas Database:** *Composite unique constraint* `(course_id, week)`, *cascading delete*, dan `DB::transaction` otomatis saat durasi minggu diperkecil.
-- **Aksesibilitas & Ekspor Data:** Dialog native `<dialog>` dengan *focus restoration*, indikator `:focus-visible`, dukungan `prefers-reduced-motion`, serta ekspor cadangan data ke JSON.
+![Laravel 12](https://img.shields.io/badge/Laravel_12-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![Inertia.js](https://img.shields.io/badge/Inertia.js-9553E9?style=flat-square&logo=inertia&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-## Tech Stack
+</div>
 
-- **Backend:** PHP 8.2+, Laravel 12, MySQL
-- **Bridge & Frontend:** Inertia.js, React 19, Tailwind CSS v4, Motion, Lucide Icons, Axios
-- **Build Tool:** Vite
+---
 
-## Menjalankan di Lokal
+> [!TIP]
+> ### Try the Live Demo
+> **URL:** [https://semetrack-production.up.railway.app](https://semetrack-production.up.railway.app)
+>
+> | Access Option | Details |
+> |---|---|
+> | **One-Click Demo** | Click **"Isi akun demo"** on the login page, then click **Masuk** |
+> | **Demo Email** | `demo@semetrack.test` *(password: password123)* |
+> | **Create Your Own** | Register a fresh account to test isolated multi-user workspaces |
+>
+> *Note: Profile edits, password changes, and account deletion are locked on the demo account at the backend level to keep the sandbox clean for all visitors.*
 
-```bash
-# 1. Clone repositori
-git clone [https://github.com/USERNAME_KAMU/semetrack.git](https://github.com/USERNAME_KAMU/semetrack.git)
-cd semetrack
+## Preview
 
-# 2. Install dependency PHP dan Node.js
-composer install
-npm install
+![SemeTrack Dashboard Preview](docs/Screenshot-dashboard.png)
 
-# 3. Salin konfigurasi environment & buat APP_KEY
-cp .env.example .env
-php artisan key:generate
+## Why SemeTrack?
+
+- **Unified Attendance Matrix:** Track every course session in a single interactive grid with instant **75% minimum attendance threshold** alerts.
+- **Optimistic UI & Atomic Rollback:** Cell updates feel instantaneous on the frontend while safely rolling back per cell if a network or server request fails.
+- **Isolated Multi-User Architecture:** Full session authentication, personal course CRUD, and server-side demo account protection.
+- **Production-Ready Deployment:** Containerized with multi-stage Docker (Node 22 Vite build + PHP 8.3 Apache), automated idempotent seeding, and HTTPS proxy enforcement on Railway.
