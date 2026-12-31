@@ -9,6 +9,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        if (\App\Models\User::where('email', 'demo@semetrack.test')->exists()) {
+            return;
+        }
+        
         $demoUser = User::firstOrCreate(
             ['email' => 'demo@semetrack.test'],
             [
